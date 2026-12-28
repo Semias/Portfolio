@@ -9,6 +9,13 @@ updates:
     groups:
       npm-dependencies:
         patterns: ["*"]
+    ignore:
+      # Bewusst bei TypeScript 6 bleiben (Angular 22 verlangt >=6.0 <6.1).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Node-Typen passend zur Laufzeit (Node 22 in CI und Deploy).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
